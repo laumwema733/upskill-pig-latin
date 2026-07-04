@@ -1,26 +1,50 @@
+import nltk
+from nltk.corpus import words
+
+nltk.download('words')
+
+
+
 
 vowels = 'aeiou'
 
+# Retrieve  all valid English word from nltk library
+valid_english_word = set(words.words('en'))
+
+# Save all the valid english words in txt file
+
+with open('words.txt', 'w') as file:
+     for word in valid_english_word:
+         file.writelines(word + '\n')
+
+# Global List
+list_of_words = []
+
+# Read the txt file and append the elements to list_of_words
+with open('words.txt', 'r') as file:
+    for line in file.readlines():
+        list_of_words.append(line.strip('\n'))
 
 
-def traslate(word):
-    if word[0] in vowels:
-        word = word + 'way'
-        return word
-    elif word[0] not in vowels and word[1] not in vowels:
-        return word[2:] + word[0:2] + 'ay'
 
-    elif word[0] not in vowels:
-        return word[1:] + word[0] + 'ay'
-
-
-
-
-
-
-
+def translate(word):
+    if word in list_of_words:
+            if word[0] in vowels:
+                output1 = word + 'way'
+                return output1
+            elif word[0] not in vowels and word[1] not in vowels:
+                output2 =word[2:] + word[0:2] + 'ay'
+                return output2
+            elif word[0] not in vowels:
+                output3= word[1:] + word[0] + 'ay'
+                return output3
+    else:
+        return f'({word}) is Not a valid English word !'
 
 
-print(traslate('apple'))
-print(traslate('hello'))
-print(traslate('child'))
+
+print(translate('apple'))
+print(translate('hello'))
+print(translate('child'))
+print(translate('12child'))
+
