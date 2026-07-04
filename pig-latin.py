@@ -1,6 +1,5 @@
 import nltk
 from nltk.corpus import words
-
 nltk.download('words')
 
 
@@ -12,7 +11,6 @@ vowels = 'aeiou'
 valid_english_word = set(words.words('en'))
 
 # Save all the valid english words in txt file
-
 with open('words.txt', 'w') as file:
      for word in valid_english_word:
          file.writelines(word + '\n')
@@ -28,23 +26,31 @@ with open('words.txt', 'r') as file:
 
 
 def translate(word):
-    if word in list_of_words:
-            if word[0] in vowels:
-                output1 = word + 'way'
-                return output1
-            elif word[0] not in vowels and word[1] not in vowels:
-                output2 =word[2:] + word[0:2] + 'ay'
-                return output2
-            elif word[0] not in vowels:
-                output3= word[1:] + word[0] + 'ay'
-                return output3
+    if word.strip().lower() in list_of_words and len(word) > 1 :
+
+                if word[0] in vowels:
+                    output1 = word + 'way'
+                    return output1
+                elif word[0] not in vowels and word[1] not in vowels:
+                    output2 =word[2:] + word[0:2] + 'ay'
+                    return output2
+                elif word[0] not in vowels:
+                    output3= word[1:] + word[0] + 'ay'
+                    return output3
     else:
         return f'({word}) is Not a valid English word !'
 
 
 
-print(translate('apple'))
-print(translate('hello'))
-print(translate('child'))
-print(translate('12child'))
+# Prompt user to enter a valid english word or type exit to end the program
+user_input = input('Enter your valid English word or type EXIT to End the program: ')
 
+print(translate('at'))
+
+while True:
+    if user_input.lower() != 'exit':
+       print(translate(user_input))
+       user_input = input('Enter your valid English word or type EXIT to End the program: ')
+    else:
+        print('Thank you for using this program. Goodbye!')
+        break
